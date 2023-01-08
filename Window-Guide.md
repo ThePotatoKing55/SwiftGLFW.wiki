@@ -1,6 +1,6 @@
 This guide introduces the window related functions of GLFW.
 
-#Window objects
+# Window objects
 
 Creating a window with `GLFWWindow.init` also creates an underlying context, which is destroyed when the window is released or when `GLFWSession.terminate()` is called.
 
