@@ -136,7 +136,7 @@ while !window.shouldClose {
 If you wish to be notified when the user attempts to close a window, set a close callback.
 
 ```swift
-window.shouldCloseHandler = { () -> Void in
+window.shouldCloseHandler = { (window: GLFWWindow) -> Void in
     ...
 }
 ```
@@ -144,7 +144,7 @@ window.shouldCloseHandler = { () -> Void in
 The callback function is called directly *after* the close flag has been set. It can be used for example to filter close requests and clear the close flag again unless certain conditions are met.
 
 ```swift
-window.shouldCloseHandler = {
+window.shouldCloseHandler = { window in
     if !timeToClose {
         window.shouldClose = false
     }
@@ -165,7 +165,7 @@ For full screen windows, the specified size becomes the new resolution of the wi
 If you wish to be notified when a window is resized, whether by the user, the system, or your own code, set a size callback.
 
 ```swift
-window.sizeChangeHandler = { (size: Size) -> Void in
+window.sizeChangeHandler = { (window: GLFWWindow, width: Int, height: Int) -> Void in
     ...
 }
 ```
@@ -184,7 +184,7 @@ While the size of a window is measured in screen coordinates, OpenGL works with 
 If you wish to be notified when the framebuffer of a window is resized, whether by the user or the system, set a size callback.
 
 ```swift
-window.framebufferSizeChangeHandler = { (size: Size) -> Void in
+window.framebufferSizeChangeHandler = { (window: GLFWWindow, width: Int, height: Int) -> Void in
     ...
 }
 ```
@@ -192,8 +192,8 @@ window.framebufferSizeChangeHandler = { (size: Size) -> Void in
 The callback function receives the new size of the framebuffer when it is resized, which can for example be used to update the OpenGL viewport.
 
 ```swift
-window.framebufferSizeChangeHandler = { (size: Size) -> Void in
-    glViewport(0, 0, Int(size.width), Int(size.height))
+window.framebufferSizeChangeHandler = { (window, width, height) in
+    glViewport(0, 0, width, height)
 }
 ```
 
@@ -201,7 +201,7 @@ You can also get the framebuffer size directly from `window.framebufferSize`.
 
 ```swift
 let size = window.framebufferSize
-glViewport(0, 0, Int(size.width), Int(size.height))
+glViewport(0, 0, width, height)
 ```
 
 The size of a framebuffer may change independently of the size of a window, for example if the window is dragged between a regular monitor and a high-DPI one.
