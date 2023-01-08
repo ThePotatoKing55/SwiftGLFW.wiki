@@ -52,7 +52,7 @@ This destroys any remaining windows and releases any other resources allocated b
 
 ## Creating a window and context
 
-The window and its OpenGL context are created with a single call to [`GLFWWindow.init`](window_module#init()).
+The window and its OpenGL context are created with a single call to [`GLFWWindow.init`](Window-Guide#window-creation).
 ```swift
 do {
     let window = try GLFWWindow(width: 640, height: 480, title: "My Title")
@@ -63,10 +63,10 @@ do {
 
 This creates a 640 by 480 windowed mode window with an OpenGL context. If window or OpenGL context creation fails, an error will be thrown. While window creation rarely fails, context creation depends on properly installed drivers and may fail even on machines with the necessary hardware.
 
-By default, the OpenGL context GLFW creates may have any version. You can require a minimum OpenGL version by setting the `openGLVersion` hint before creation. If the required minimum version is not supported on the machine, context (and window) creation fails.
+By default, the OpenGL context GLFW creates may have any version. You can require a minimum OpenGL version by setting the `contextVersion` hint before creation. If the required minimum version is not supported on the machine, context (and window) creation fails.
 ```swift
 do {
-    GLFWWindow.hints.openGLVersion = .v2_0
+    GLFWWindow.hints.contextVersion = (2,0)
     let window = try GLFWWindow(width: 640, height: 480, title: "My Title")
 } catch {
     // Window or context creation failed
@@ -105,7 +105,7 @@ You can also set it yourself with `window.close()`. This can be useful if you wa
 Each window has a large number of callbacks that can be set to receive all the various kinds of events. To receive key press and release events, create a key callback function.
 
 ```swift
-window.keyInputHandler = { (key: Keyboard.Key, scancode: Int, state: ButtonState, modifiers: Keyboard.Modifier) in
+window.keyInputHandler = { (key: Keyboard.Key, scancode: Int, state: ButtonState, modifiers: Keyboard.Modifier) -> Void in
     if key == .escape && state == .pressed {
         window.close()
     }
