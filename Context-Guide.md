@@ -2,7 +2,7 @@ This guide introduces the OpenGL and OpenGL ES context related functions of GLFW
 
 # Context objects
 
-Creating a window with `GLFWWindow.init` also creates an underlying context, which is destroyed along with the window or when `GLFWSession.terminate()` is called. See [Window creation](Window_Guide#Window_creation) for more information.
+Creating a window with `GLFWWindow.init` also creates an underlying context, which is destroyed along with the window or when `GLFWSession.terminate()` is called. See [Window creation](Window-Guide#window-creation) for more information.
 
 Note that Vulkan does not have a context and the Vulkan instance is created by the Vulkan API. If you're using Vulkan, disable context creation by setting the `clientAPI` to `.noAPI`.
 
@@ -34,7 +34,7 @@ let offscreenContext = offscreenWindow.context
 
 The window never needs to be shown and its context can be used as a plain offscreen context. Depending on the window manager, the size of a hidden window's framebuffer may not be usable or modifiable, so framebuffer objects are recommended for rendering with such contexts.
 
-You should still [process events](Input_Guide#Event_processing) as long as you have at least one window, even if none of them are visible.
+You should still [process events](Input-Guide#event-processing) as long as you have at least one window, even if none of them are visible.
 
 **macOS**: A menu bar is created alongside the first window. This is not desirable, for example, when writing a command-line only application. Menu bar creation can be disabled with the `cocoaMenuBar` init hint.
 
@@ -64,4 +64,4 @@ The `context.swapInterval` function requires the context to be current.
 
 # Buffer swapping
 
-See [Buffer swapping](Window_Guide#Buffer_swapping) in the window guide.
+See [Buffer swapping](Window-Guide#buffer-swapping) in the window guide.
