@@ -36,7 +36,8 @@ The window never needs to be shown and its context can be used as a plain offscr
 
 You should still [process events](Input-Guide#event-processing) as long as you have at least one window, even if none of them are visible.
 
-**macOS**: A menu bar is created alongside the first window. This is not desirable, for example, when writing a command-line only application. Menu bar creation can be disabled with the `cocoaMenuBar` init hint.
+> **macOS**:  
+> A menu bar is created alongside the first window. This is not desirable, for example, when writing a command-line only application. Menu bar creation can be disabled with the `cocoaMenuBar` init hint.
 
 ## Windows without contexts
 
