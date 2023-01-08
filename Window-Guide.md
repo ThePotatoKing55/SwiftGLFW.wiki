@@ -113,3 +113,95 @@ There are a number of hints that can be set before the creation of a window and 
 `x11ClassName` and `x11InstanceName` specify the desired ASCII encoded class and instance parts of the ICCCM `WM_CLASS` window property.
 
 # Window event processing
+
+See [Event processing](Input-Guide#event-processing).
+
+# Window properties and events
+
+## Window closing and close flag
+
+When the user attempts to close the window, for example by clicking the close widget or using a key chord like Alt+F4, the *close flag* of the window is set. The window is however not actually destroyed and, unless you watch for this state change, nothing further happens.
+
+The current state of the close flag is accessed or modified by the `window.shouldClose` member. A common pattern is to use the close flag as a main loop condition.
+
+```swift
+while !window.shouldClose {
+    render(window)
+    
+    window.swapBuffers()
+    GLFWSession.pollEvents()
+}
+```
+
+If you wish to be notified when the user attempts to close a window, set a close callback.
+
+```swift
+window.shouldCloseHandler = { () -> Void in
+    ...
+}
+```
+
+The callback function is called directly *after* the close flag has been set. It can be used for example to filter close requests and clear the close flag again unless certain conditions are met.
+
+```swift
+window.shouldCloseHandler = {
+    if !timeToClose {
+        window.shouldClose = false
+    }
+}
+```
+
+## Window size
+
+The size of a window can be accessed or changed with `window.size`. For windowed mode windows, this sets the screen, in screen coordinates, of the *content area* of the window. The window system may impose limits on window size.
+
+```swift
+window.size.width = 640
+window.size.height = 480
+```
+
+For full screen windows, the specified size becomes the new resolution of the window's desired video mode. The video mode most closely matching the new desired video mode is set immediately. The window is resized to fit the resolution of the set video mode.
+
+If you wish to be notified when a window is resized, whether by the user, the system, or your own code, set a size callback.
+
+```swift
+window.sizeChangeHandler = { (size: Size) -> Void in
+    ...
+}
+```
+
+> **Note**:  
+> Do not pass the window size to glViewport or other pixel-based OpenGL calls. The window size is in screen coordinates, not pixels. Use the [framebuffer size](#framebuffer-size), which is in pixels, for pixel-based calls.
+
+The above functions work with the size of the content area, but decorated windows typically have title bars and window frames around this rectangle. You can retrieve the extents of these with `window.margins`.
+
+The returned values are the distances, in screen coordinates, from the edges of the content area to the corresponding edges of the full window. As they are distances and not coordinates, they are always zero or positive.
+
+## Framebuffer size
+
+While the size of a window is measured in screen coordinates, OpenGL works with pixels. The size you pass into `glViewport`, for example, should be in pixels. On some machines screen coordinates and pixels are the same, but on others they will not be. There is a second set of functions to retrieve the size, in pixels, of the framebuffer of a window.
+
+If you wish to be notified when the framebuffer of a window is resized, whether by the user or the system, set a size callback.
+
+```swift
+window.framebufferSizeChangeHandler = { (size: Size) -> Void in
+    ...
+}
+```
+
+The callback function receives the new size of the framebuffer when it is resized, which can for example be used to update the OpenGL viewport.
+
+```swift
+window.framebufferSizeChangeHandler = { (size: Size) -> Void in
+    glViewport(0, 0, Int(size.width), Int(size.height))
+}
+```
+
+You can also get the framebuffer size directly from `window.framebufferSize`.
+
+```swift
+let size = window.framebufferSize
+glViewport(0, 0, Int(size.width), Int(size.height))
+```
+
+The size of a framebuffer may change independently of the size of a window, for example if the window is dragged between a regular monitor and a high-DPI one.
