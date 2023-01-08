@@ -111,3 +111,5 @@ There are a number of hints that can be set before the creation of a window and 
 ### X11 specific window hints
 
 `x11ClassName` and `x11InstanceName` specify the desired ASCII encoded class and instance parts of the ICCCM `WM_CLASS` window property.
+
+# Window event processing
