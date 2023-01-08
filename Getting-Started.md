@@ -105,7 +105,7 @@ You can also set it yourself with `window.close()`. This can be useful if you wa
 Each window has a large number of callbacks that can be set to receive all the various kinds of events. To receive key press and release events, create a key callback function.
 
 ```swift
-window.keyInputHandler = { (key: Keyboard.Key, scancode: Int, state: ButtonState, modifiers: Keyboard.Modifier) -> Void in
+window.keyInputHandler = { (window: GLFWWindow, key: Keyboard.Key, scancode: Int, state: ButtonState, modifiers: Keyboard.Modifier) -> Void in
     if key == .escape && state == .pressed {
         window.close()
     }
@@ -219,7 +219,7 @@ struct Main {
             GLFWWindow.hints.openGLVersion = .v2_0
             let window = try GLFWWindow(width: 640, height: 480, title: "Simple Example")
             
-            window.keyInputHandler = { [unowned window] (key, scancode, state, mods) in
+            window.keyInputHandler = { (window, key, scancode, state, mods) in
                 if key == .escape && state == .pressed {
                     window.close()
                 }
